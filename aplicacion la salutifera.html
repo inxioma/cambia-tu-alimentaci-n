@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Salutífera - Aventura de Bienestar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-section {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://placehold.co/1920x1080/a3b18a/FFFFFF?text=Bienestar+Natural');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card, .scroll-reveal {
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .product-card.is-visible, .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-card.hidden {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.4s ease, transform 0.4s ease, width 0.4s 0.4s, padding 0.4s 0.4s, margin 0.4s 0.4s;
+            width: 0;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; }
+        .modal.hidden .modal-content { transform: scale(0.95); }
+        .tag { background-color: #e8f5e9; color: #386641; }
+        .filter-btn { transition: all 0.3s ease; }
+        .filter-btn.active {
+            background-color: #386641;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-[#fbfaf8] text-[#3d3a37]">
+
+    <!-- Hero Section -->
+    <section class="hero-section h-screen flex flex-col items-center justify-center text-white text-center p-4">
+        <h1 class="font-display text-4xl md:text-7xl font-bold drop-shadow-lg">Busca el Bienestar,</h1>
+        <h2 class="font-display text-4xl md:text-7xl font-bold drop-shadow-lg mt-2">Descubre la Aventura.</h2>
+        <p class="mt-6 text-lg md:text-xl max-w-2xl drop-shadow-md">Cada producto es el inicio de un viaje hacia una vida más saludable y deliciosa.</p>
+        <a href="#productos" id="start-journey-btn" class="mt-8 bg-[#6a994e] text-white font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 hover:bg-[#5a8244] shadow-xl">
+            Comenzar el Viaje
+        </a>
+    </section>
+
+    <!-- Filters -->
+    <section id="productos" class="py-12 bg-white/80 backdrop-blur-sm sticky top-0 z-20 shadow-sm">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-display text-3xl text-[#386641] scroll-reveal">Elige tu Ruta del Sabor</h2>
+            <div id="filters" class="flex flex-wrap justify-center gap-3 mt-6 scroll-reveal">
+                <button data-filter="todos" class="filter-btn active font-semibold py-2 px-5 rounded-full border border-gray-300">Todas</button>
+                <button data-filter="pan" class="filter-btn font-semibold py-2 px-5 rounded-full border border-gray-300">Ruta de Panes</button>
+                <button data-filter="muffin" class="filter-btn font-semibold py-2 px-5 rounded-full border border-gray-300">Ruta Dulce</button>
+                <button data-filter="salado" class="filter-btn font-semibold py-2 px-5 rounded-full border border-gray-300">Ruta Salada</button>
+                <button data-filter="gluten-free" class="filter-btn font-semibold py-2 px-5 rounded-full border border-gray-300">Ruta Sin Gluten</button>
+                <button data-filter="otro" class="filter-btn font-semibold py-2 px-5 rounded-full border border-gray-300">Otras Rutas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+            <!-- Product cards will be injected here by JavaScript -->
+        </div>
+    </main>
+    
+    <!-- Testimonials Section -->
+    <section class="bg-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-display text-3xl text-[#386641] scroll-reveal">Voces de la Aventura</h2>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="bg-[#fbfaf8] p-8 rounded-lg shadow-sm scroll-reveal">
+                    <p class="text-gray-600 italic">"¡El Pan de Cereales Antiguos me da la energía que necesito para mis mañanas de senderismo! Es delicioso y sé que me estoy cuidando."</p>
+                    <h4 class="font-display text-lg mt-4 text-[#386641]">- Viajera Energética</h4>
+                </div>
+                <div class="bg-[#fbfaf8] p-8 rounded-lg shadow-sm scroll-reveal">
+                    <p class="text-gray-600 italic">"Los muffins de cocoa son mi recompensa perfecta después de una larga semana. Un pequeño lujo saludable que me alegra el día."</p>
+                    <h4 class="font-display text-lg mt-4 text-[#386641]">- Explorador Urbano</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-12 pb-8 px-4 text-center text-gray-700 border-t">
+        <div class="container mx-auto">
+            <h3 class="font-display text-2xl text-[#386641]">Conoce más de La Salutífera</h3>
+            <p class="mt-2 max-w-2xl mx-auto">Explora nuestros talleres, aprende sobre alimentación consciente y únete a nuestra comunidad visitando nuestra página principal.</p>
+            <a href="https://salutiferaintegral.wixsite.com/lasalutifera" target="_blank" rel="noopener noreferrer" class="inline-block mt-6 bg-[#6a994e] text-white font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105 hover:bg-[#5a8244]">
+                Visitar nuestra web
+            </a>
+            <div class="mt-8 border-t pt-6 text-sm text-gray-500">
+                <p>&copy; 2024 La Salutífera. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="product-modal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 p-4 hidden opacity-0 invisible">
+        <div class="modal-content relative bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto transform scale-100"></div>
+    </div>
+    
+    <div id="toast" class="fixed bottom-10 right-10 bg-green-600 text-white py-3 px-6 rounded-lg shadow-xl transition-transform transform translate-x-[150%]">
+        ¡Añadido al carrito!
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Pan de Frutos Secos", image: "https://placehold.co/600x400/a3b18a/3D3A37?text=Pan+Frutos+Secos", description: "Una explosión de sabor y textura en cada rebanada.", benefits: ["Alto en fibra", "Fuente de energía", "Grasas saludables"], ingredients: "Harina integral, masa madre, nueces, almendras, arándanos secos.", category: "pan" },
+            { id: 2, name: "Pan de Avena y Miel", image: "https://placehold.co/600x400/dad7cd/3D3A37?text=Pan+de+Avena", description: "Suave, esponjoso y ligeramente dulce, ideal para desayunos.", benefits: ["Mejora la digestión", "Aporta saciedad", "Regula el azúcar"], ingredients: "Harina integral, hojuelas de avena, miel pura, masa madre.", category: "pan" },
+            { id: 3, name: "Pan de Cereales Antiguos", image: "https://placehold.co/600x400/a3b18a/3D3A37?text=Cereales+Antiguos", description: "Un tesoro nutricional con quinua, amaranto y mijo.", benefits: ["Sin gluten", "Alto valor proteico", "Fácil de digerir"], ingredients: "Harina de quinua, amaranto, mijo, semillas de chía.", category: ["pan", "gluten-free"] },
+            { id: 4, name: "Pan Antioxidante", image: "https://placehold.co/600x400/9b2226/FFFFFF?text=Pan+Antioxidante", description: "Tu aliado contra el estrés diario con matcha y cúrcuma.", benefits: ["Combate radicales libres", "Fortalece el sistema inmune"], ingredients: "Harina integral, masa madre, té matcha, arándanos, cúrcuma.", category: "pan" },
+            { id: 5, name: "Muffins de Zucchine", image: "https://placehold.co/600x400/b5e48c/3D3A37?text=Muffins+Zucchine", description: "¡La forma más deliciosa de comer tus vegetales!", benefits: ["Aporte de vegetales", "Textura jugosa", "Bajo en calorías"], ingredients: "Harina de avena, zucchine, arándanos, aceite de coco.", category: ["muffin", "gluten-free"] },
+            { id: 6, name: "Muffins de Cocoa y Nuez", image: "https://placehold.co/600x400/582f0e/FFFFFF?text=Muffins+Cocoa", description: "Un capricho chocolatoso que te cuida por dentro.", benefits: ["Mejora el ánimo", "Saludable para el corazón", "Potencia la memoria"], ingredients: "Harina de almendras, cocoa pura, nueces, huevo.", category: ["muffin", "gluten-free"] },
+            { id: 7, name: "Rollo de Canela y Semillas", image: "https://placehold.co/600x400/d4a373/3D3A37?text=Rollo+de+Canela", description: "El clásico rollo de canela, reinventado con un toque saludable.", benefits: ["Aroma reconfortante", "Fuente de Omega-3", "Endulzado naturalmente"], ingredients: "Harina integral, canela, chía, lino, panela.", category: "muffin" },
+            { id: 8, name: "Ataditos de Verdura", image: "https://placehold.co/600x400/99d98c/3D3A37?text=Ataditos+de+Verdura", description: "Un almuerzo ligero o una cena rápida y sabrosa.", benefits: ["Comida completa", "Rico en fibra", "Ideal para llevar"], ingredients: "Masa integral, espinacas, champiñones, pimientos.", category: "salado" },
+            { id: 9, name: "Scon de Avena y Arándano", image: "https://placehold.co/600x400/fec89a/3D3A37?text=Scon+de+Avena", description: "Una delicia de origen inglés en su versión más saludable.", benefits: ["Textura única", "Energía sostenida", "Ideal para meriendas"], ingredients: "Harina de avena, arándanos, yogur griego.", category: ["otro", "gluten-free"] },
+            { id: 10, name: "Granola Gluten-Free", image: "https://placehold.co/600x400/dda15e/3D3A37?text=Granola", description: "Crujiente, dorada y llena de superalimentos para tus mañanas.", benefits: ["Apta para celíacos", "Endulzada naturalmente", "Extra crujiente"], ingredients: "Avena sin gluten, almendras, semillas de calabaza.", category: ["otro", "gluten-free"] },
+            { id: 11, name: "Chocolate con Maca", image: "https://placehold.co/600x400/432818/FFFFFF?text=Chocolate+con+Maca", description: "Eleva tu ritual del chocolate caliente con este superalimento.", benefits: ["Aumenta la energía", "Equilibrio hormonal", "Rico en antioxidantes"], ingredients: "Cacao puro orgánico, maca andina en polvo.", category: ["otro", "gluten-free"] }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const productGrid = document.getElementById('product-grid');
+            const modal = document.getElementById('product-modal');
+            const toast = document.getElementById('toast');
+            const filters = document.getElementById('filters');
+            let productElements = [];
+
+            function renderProducts() {
+                productGrid.innerHTML = '';
+                products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card bg-white rounded-lg overflow-hidden shadow-md cursor-pointer group';
+                    card.dataset.id = product.id;
+                    card.innerHTML = `
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-2xl text-[#386641]">${product.name}</h3>
+                            <p class="mt-2 text-gray-600 line-clamp-2">${product.description}</p>
+                            <span class="details-btn inline-block mt-4 text-[#6a994e] font-semibold hover:text-[#386641] transition-colors">Ver detalles →</span>
+                        </div>`;
+                    productGrid.appendChild(card);
+                    productElements.push(card);
+                });
+            }
+
+            filters.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const filter = e.target.dataset.filter;
+                    filters.querySelector('.active').classList.remove('active');
+                    e.target.classList.add('active');
+                    productElements.forEach(card => {
+                        const product = products.find(p => p.id == card.dataset.id);
+                        const isVisible = filter === 'todos' || (Array.isArray(product.category) ? product.category.includes(filter) : product.category === filter);
+                        card.classList.toggle('hidden', !isVisible);
+                    });
+                }
+            });
+            
+            productGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (card) openModal(products.find(p => p.id == card.dataset.id));
+            });
+
+            function openModal(product) {
+                const modalContent = modal.querySelector('.modal-content');
+                modalContent.innerHTML = `
+                    <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl z-10">&times;</button>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+                        <div class="h-64 md:h-full"><img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover md:rounded-l-lg"></div>
+                        <div class="p-8 flex flex-col">
+                            <h2 class="font-display text-3xl text-[#386641]">${product.name}</h2>
+                            <p class="mt-4 text-gray-600 flex-grow">${product.description}</p>
+                            <div class="mt-6"><h4 class="font-semibold text-lg text-gray-800">Beneficios Clave:</h4><div class="flex flex-wrap gap-2 mt-2">${product.benefits.map(b => `<span class="tag text-sm font-medium py-1 px-3 rounded-full">${b}</span>`).join('')}</div></div>
+                            <div class="mt-6"><h4 class="font-semibold text-lg text-gray-800">Ingredientes Principales:</h4><p class="mt-2 text-gray-500 text-sm">${product.ingredients}</p></div>
+                            <button class="buy-btn w-full mt-8 bg-[#6a994e] text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 hover:bg-[#5a8244]">¡Lo quiero!</button>
+                        </div>
+                    </div>`;
+                modal.classList.remove('hidden', 'invisible', 'opacity-0');
+                document.body.style.overflow = 'hidden';
+                document.getElementById('close-modal').addEventListener('click', closeModal);
+                modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+                modalContent.querySelector('.buy-btn').addEventListener('click', () => { showToast(); closeModal(); });
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0', 'invisible');
+                setTimeout(() => { modal.classList.add('hidden'); document.body.style.overflow = 'auto'; }, 300);
+            }
+            
+            function showToast() {
+                toast.classList.remove('translate-x-[150%]');
+                toast.classList.add('translate-x-0');
+                setTimeout(() => { toast.classList.remove('translate-x-0'); toast.classList.add('translate-x-[150%]'); }, 3000);
+            }
+
+            // Scroll Animation Logic
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            renderProducts();
+            document.querySelectorAll('.product-card, .scroll-reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
+
+
